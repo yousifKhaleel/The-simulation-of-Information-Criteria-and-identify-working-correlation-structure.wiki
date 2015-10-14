@@ -1,4 +1,4 @@
-`%% Import data from spreadsheet`
+`<%% Import data from spreadsheet`
 `% Script for importing data from the following spreadsheet:`
 `%`
 `%    Workbook: C:\Documents and Settings\sony`
@@ -16,18 +16,14 @@
 `cellVectors = raw(:,4);`
 `raw = raw(:,[1,2,3,5,6,7,8,9,10,11,12,13,14,15]);`
 `dateNums = dateNums(:,[1,2,3,5,6,7,8,9,10,11,12,13,14,15]);`
- 
 `%% Replace date strings by MATLAB serial date numbers (datenum)`
 `R = ~cellfun(@isequalwithequalnans,dateNums,raw) & cellfun('isclass',raw,'char'); % Find spreadsheet dates`
 `raw(R) = dateNums(R);`
- 
 `%% Replace blank cells with NaN`
 `R = cellfun(@(x) isempty(x) || (ischar(x) && all(x==' ')),raw);`
 `raw(R) = {NaN}; % Replace blank cells`
- 
 `%% Create output variable`
 `data = reshape([raw{:}],size(raw));`
- 
 `%% Allocate imported array to column variable names`
 `Observations = data(:,1);`
 `Variables = data(:,2);`
@@ -44,17 +40,13 @@
 `Averagehourlyhumidity = data(:,12);`
 `Averagehourlywindspeedkmh = data(:,13);`
 `averagequantityofoilproducthourlym3hour = data(:,14);`
- 
 `%% Clear temporary variables`
 `clearvars data raw dateNums cellVectors R;`
- 
 `%==================================================================`
 `%--- Forward Feature selection by Correct Classification Rate    --`
 `%-------------------Main Function ---------------------------------`
 `%==================================================================`
- 
 `% function [ResultMat] = ForwS_main `
- 
 `% Matlab function of the two forward selection algorithms:`
 `% a) Sequential Forward Selection              (SFS)`
 `% b) Sequential Floating Forward Selection     (SFFS)`
@@ -2204,6 +2196,6 @@
                     `Patterns(IndexNoCoreClassPatterns,:)),2));`
     `IndexMisses(:,IndexNoCoreClass) = B(1:NHits);`
 `end`
-`%==================================================================`
+`%==================================================================`>
 
 
